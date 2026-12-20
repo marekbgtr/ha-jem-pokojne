@@ -1,0 +1,1 @@
+{"title":"Jem pokojne","config":{"step":{"user":{"title":"Jem pokojne","description":"Lokálne úložisko jedálnička a denníka. PWA otvor na /fodmap_planner/index.html. Prístup k denníku cez API majú iba správcovia HA."}},"abort":{"already_configured":"Integrácia už je nastavená."}}}

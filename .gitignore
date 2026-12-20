@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.storage/
+.env*
+*.zip
+*.csv
+jem-pokojne-*.json
+pred-obnovou-*.json
+node_modules/
