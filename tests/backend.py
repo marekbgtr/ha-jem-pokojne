@@ -20,3 +20,15 @@ except ValueError:
     print("Schema OK")
 else:
     raise AssertionError("Invalid score accepted")
+data["observations"] = []
+food = dict(name="Test", unit="ml", v=[50, None, 2, 1, None])
+data["myFoods"] = [food]
+data["diary"]["2026-01-03"] = dict(kcal=125, extra=25, rows=[dict(food=food, qty=200, slot=2, time="10:00")])
+validate(data)
+food["v"][0] = 100
+try:
+    validate(data)
+except ValueError:
+    print("Totals OK")
+else:
+    raise AssertionError("Wrong calories accepted")

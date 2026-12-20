@@ -75,3 +75,36 @@ def validate(data):
             text(row.get(k), 300) for k in ("food", "amount", "prep", "time", "delay", "status")
         ) or not number(row.get("score"), 0, 10):
             raise ValueError("Neplatné pozorovanie.")
+    foods = data.get("myFoods", [])
+    if not isinstance(foods, list):
+        raise ValueError("Chýba zoznam potravín.")
+    for food in foods:
+        validate_food(food)
+    for entry in data["diary"].values():
+        if "rows" not in entry:
+            continue
+        rows = entry["rows"]
+        extra = entry.get("extra")
+        if not isinstance(rows, list) or not number(extra, 0, 10000):
+            raise ValueError("Neplatný denný príjem.")
+        kcal = 0.0
+        for row in rows:
+            if not isinstance(row, dict) or not number(row.get("qty"), .1, 10000):
+                raise ValueError("Neplatné množstvo.")
+            if type(row.get("slot")) is not int or row["slot"] not in range(7):
+                raise ValueError("Neplatné jedlo.")
+            t = row.get("time")
+            if not text(t, 5) or len(t) != 5 or t[2] != ":" or not (t[:2]+t[3:]).isdecimal() or int(t[:2]) > 23 or int(t[3:]) > 59:
+                raise ValueError("Neplatný čas.")
+            validate_food(row.get("food"))
+            kcal += row["food"]["v"][0] * row["qty"] / 100
+        if entry.get("kcal") != math.floor(kcal + extra + .5):
+            raise ValueError("Nesprávny súčet energie.")
+
+
+def validate_food(food):
+    if not isinstance(food, dict) or not text(food.get("name"), 100) or not food["name"].strip():
+        raise ValueError("Neplatný názov potraviny.")
+    v = food.get("v")
+    if food.get("unit") not in ("g", "ml") or not isinstance(v, list) or len(v) != 5 or not number(v[0], 0, 1000) or any(x is not None and not number(x, 0, 100) for x in v[1:]):
+        raise ValueError("Neplatné výživové hodnoty.")

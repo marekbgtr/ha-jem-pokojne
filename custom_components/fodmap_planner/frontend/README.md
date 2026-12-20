@@ -1,8 +1,16 @@
-# Jem pokojne · 1.1.0
+# Jem pokojne · 1.2.0
 
 Slovenský plánovač jedál, nákupov a denník pre Home Assistant. Mobilná PWA a samostatná karta pre kuchyňu. Jeden spoločný profil pre správcov. Aplikácia neurčuje diagnózu ani liečbu. Cieľ a trvanie eliminačnej fázy si dohodni s odborníkom.
 
-## Prechod z 1.0.0
+## Kalorický denník
+
+V časti Dnes vyber dátum a stlač + pri jedle. Vyhľadávanie funguje aj bez diakritiky. Vyber potravinu, uprav množstvo a čas, potom ulož. Ťuknutím na riadok upravíš alebo odstrániš porciu. Cieľ v Nastaveniach je nepovinný.
+
+Základ tvorí 48 orientačných položiek na 100 g jedlej časti alebo 100 ml nápoja. Ide o všeobecné odhady, nie overenú databázu konkrétnych značiek. Rozlišuj suchú a uvarenú surovinu. Pre konkrétny výrobok vyber Moje potraviny, zadaj značku a hodnoty z etikety. Neznáme živiny nechaj prázdne. Pri chýbajúcej hodnote sa za danú živinu nezobrazí neúplný súčet. Položka si uchová pôvodné hodnoty aj po odstránení výrobku z katalógu.
+
+Pri prvom zápise do dňa s pôvodným odhadom zvoľ, či ho pripočítať ako ďalšiu energiu alebo nahradiť. Pôvodný text zostáva. Cez Príznaky a váha upravíš ďalšie kcal mimo položiek. Zápis percent plánovanej porcie pridáva ručnú energiu bez makier. Rovnaké jedlo zapisuj iba raz. Zmazanie celého denného záznamu odstráni aj jeho položky. CSV obsahuje denné súčty, JSON aj jednotlivé porcie a súkromné potraviny. Pred aktualizáciou exportuj JSON, po aktualizácii nepoužívaj staré klienty na zápis. Stále platí limit 2 MB na synchronizovanú kópiu. Nové záznamy sa nezdieľajú cez kuchynskú kartu.
+
+## Prechod z 1.0.0 alebo 1.1.0
 
 1. Na telefóne exportuj JSON cez Nastavenia a vytvor zálohu Home Assistanta. Pred aktualizáciou ukonči úpravy na iných zariadeniach.
 2. Zo ZIP skopíruj celý priečinok custom_components/fodmap_planner do /config/custom_components/ a prepíš súbory. Ponechaj existujúcu integráciu a .storage/fodmap_planner.data. Reštartuj HA.
@@ -27,7 +35,7 @@ V Denníku otvor Tolerancia potravín. Pozorovania sa ukladajú samostatne. Tla�
 ## Kuchynský dashboard
 
 1. V osobnom pláne zapni zdieľanie, ulož nastavenia a odošli do HA. Jedlá s postupom sú potom dostupné všetkým prihláseným účtom HA. Do názvov a receptov neuvádzaj súkromné údaje.
-2. Na tablete používaj samostatný nesprávcovský účet. V HA pridaj zdroj dashboardu ako JavaScript modul s URL /fodmap_planner/kitchen.js?v=1.1.0 a obnov dashboard.
+2. Na tablete používaj samostatný nesprávcovský účet. V HA pridaj zdroj dashboardu ako JavaScript modul s URL /fodmap_planner/kitchen.js?v=1.2.0 a obnov dashboard.
 3. Pridaj manuálnu kartu, najlepšie v zobrazení Panel.
 
 ```yaml
@@ -38,6 +46,6 @@ Karta kontroluje plán každých 30 sekúnd. Prepočet 1–6 porcií upravuje le
 
 ## GitHub a HACS
 
-Navrhnutý repozitár je marekbgtr/ha-jem-pokojne. Pri inom názve uprav documentation, issue_tracker a codeowners v manifest.json. Rozbaľ archív do koreňa čistého repozitára vrátane .github a .gitignore. Nenahrávaj zálohy, .storage ani prístupové údaje. Po push na main skontroluj Actions → Tests. Potom vytvor Release s tagom v1.1.0. V HACS pridaj URL repozitára medzi vlastné repozitáre typu Integrácia. Nepotrebuješ GitHub Pages. Balík nebol overený v HACS ani na fyzickom tablete.
+Navrhnutý repozitár je marekbgtr/ha-jem-pokojne. Pri inom názve uprav documentation, issue_tracker a codeowners v manifest.json. Rozbaľ archív do koreňa čistého repozitára vrátane .github a .gitignore. Nenahrávaj zálohy, .storage ani prístupové údaje. Po push na main skontroluj Actions → Tests. Potom vytvor Release s tagom v1.2.0. V HACS pridaj URL repozitára medzi vlastné repozitáre typu Integrácia. Nepotrebuješ GitHub Pages. Balík nebol overený v HACS ani na fyzickom tablete.
 
 Lokálne testy vyžadujú Node 22 a Python 3.13 alebo kompatibilné verzie. Príkazy sú v .github/workflows/tests.yml. Test šablón simuluje prostredie stránky a prenos. Po nasadení over zmenu revízie, odpojenie, prístup nesprávcu len k zdieľaným jedlám, zmenu dňa a obnovu PWA.

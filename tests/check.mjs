@@ -15,3 +15,20 @@ for(const {meals} of Object.values(s.plans)){
  assert(!meals.some(m=>m.id==='snackmilk'));
 }
 console.log(RECIPES.length,'recipes');
+import {foods,sum,update,checkLog} from '../custom_components/fodmap_planner/frontend/foodlog.js';
+const rice=foods.find(f=>f.name==='Ryža biela varená');
+const entry={food:rice,qty:150,time:'12:00',slot:2};
+let day=update({note:'abc',kcal:400},[entry],0);
+assert.equal(day.note,'abc');
+assert.equal(day.kcal,195);
+day=update(day,[entry],400);
+assert.equal(day.kcal,595);
+assert.equal(update(day,[],400).kcal,400);
+const drink={name:'Test',v:[50,3,null,1,null],unit:'ml'};
+const rows=[entry,{...entry,food:drink,qty:200}];
+assert.deepEqual(sum(rows).slice(0,3),[295,10.05,null]);
+checkLog({diary:{test:update(day,rows,0)},myFoods:[drink]});
+assert.throws(()=>checkLog({diary:{test:{...day,kcal:1}}}));
+assert.throws(()=>checkLog({diary:{test:update(day,[{...entry,time:'24:00'}],0)}}));
+for(const f of foods)checkLog({diary:{},myFoods:[f]});
+console.log(foods.length,'foods OK');
