@@ -25,7 +25,7 @@ class PlannerSensor(SensorEntity):
         self._attr_unique_id = f"{entry.entry_id}_{key}"
         self._attr_name = name
         self._attr_icon = icon
-        self._attr_device_info = {"identifiers": {(DOMAIN, entry.entry_id)}, "name": "Jem pokojne", "manufacturer": "Osobný projekt", "model": "FODMAP plánovač", "sw_version": "1.2.0"}
+        self._attr_device_info = {"identifiers": {(DOMAIN, entry.entry_id)}, "name": "Jem pokojne", "manufacturer": "Osobný projekt", "model": "FODMAP plánovač", "sw_version": "1.2.1"}
         if key == "planned_energy":
             self._attr_native_unit_of_measurement = "kcal"
 

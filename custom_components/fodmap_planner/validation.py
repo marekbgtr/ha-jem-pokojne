@@ -75,6 +75,23 @@ def validate(data):
             text(row.get(k), 300) for k in ("food", "amount", "prep", "time", "delay", "status")
         ) or not number(row.get("score"), 0, 10):
             raise ValueError("Neplatné pozorovanie.")
+    events = data.get("events", [])
+    if not isinstance(events, list):
+        raise ValueError("Neplatná časová os.")
+    ids = set()
+    for event in events:
+        if not isinstance(event, dict) or not date_value(event.get("date")) or not text(event.get("title"), 1000) or not text(event.get("id"), 180) or not event["id"] or event["id"] in ids or event.get("type") not in ("jedlo", "tekutina", "aktivita", "symptom", "liek", "vylucovanie"):
+            raise ValueError("Neplatná udalosť.")
+        ids.add(event["id"])
+        for key in ("time", "linkedTo", "dose", "note", "category", "subtype"):
+            if event.get(key) is not None and not text(event[key]):
+                raise ValueError("Neplatné údaje udalosti.")
+        for key, maximum in (("amount", 100000), ("severity", 3), ("bristol", 7)):
+            if event.get(key) is not None and (type(event[key]) is not int or not 0 <= event[key] <= maximum):
+                raise ValueError("Neplatná hodnota udalosti.")
+    categories = data.get("eventCategories", {})
+    if not isinstance(categories, dict) or any(not isinstance(items, list) or not all(text(item, 500) for item in items) for items in categories.values()):
+        raise ValueError("Neplatné kategórie.")
     foods = data.get("myFoods", [])
     if not isinstance(foods, list):
         raise ValueError("Chýba zoznam potravín.")

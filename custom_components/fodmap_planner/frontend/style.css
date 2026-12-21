@@ -15,3 +15,4 @@ details{margin:16px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:
 button.logitem{width:100%;color:var(--ink);background:transparent;text-align:left;border-top:1px solid var(--line);margin-top:7px;padding:13px 0;font-weight:500;overflow-wrap:anywhere;border-radius:0}
 .logitem small{display:block;color:#5e6d65;font-size:13px}.logitem>:last-child{white-space:nowrap}button.logitem[hidden]{display:none}
 @media(max-width:560px){.lognut{grid-template-columns:1fr 1fr}.loghero{padding:18px}.logdate button{flex:none}.logdate input{max-width:62%}}
+.track .logitem span:first-child{white-space:normal;overflow-wrap:anywhere;min-width:0}.track>small{display:block;color:#54685f;margin:12px 0}.track .logline button{font-size:15px}

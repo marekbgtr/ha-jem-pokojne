@@ -1,3 +1,4 @@
+import {timeline} from './timeline.js';
 // Typical edible portion per 100 g, or 100 ml for beverages.
 // kcal, protein, available carbohydrate, fat, fibre. Not FODMAP limits.
 export const foods=[
@@ -55,6 +56,7 @@ export function journal(s,day,esc,today){
  ${partial?'<small>Ručný príjem '+fmt(d.extra??k)+' kcal je v súčte. Živiny sú iba za položky.</small>':''}
  ${v.includes(null)?'<small>Pomlčka označuje chýbajúce údaje.</small>':''}</div>
  <div class="logtools"><button data-action="log-add" data-slot="6">＋ Potravina</button><button class="secondary" data-action="log-custom">Moje potraviny</button><button class="secondary" data-action="log-health">Príznaky a váha</button></div>
+ ${timeline(s,day,esc)}
  ${slots.map((a,i)=>{
  const group=rows.map((r,j)=>({...r,j})).filter(r=>r.slot===i).sort((a,b)=>a.time.localeCompare(b.time));
  return '<section><div class="logline"><b>'+a+'</b><small>'+fmt(sum(group)[0])+' kcal</small><button aria-label="Pridať – '+a+'" data-action="log-add" data-slot="'+i+'">＋</button></div>'+group.map(r=>'<button class="logitem" data-action="log-edit" data-index="'+r.j+'"><span>'+esc(r.food.name)+'<small>'+r.time+' · '+fmt(r.qty)+' '+r.food.unit+'</small></span><span>'+fmt(energy(r))+' kcal ›</span></button>').join('')+'</section>';

@@ -1,4 +1,4 @@
-# Jem pokojne · 1.2.0
+# Jem pokojne · 1.2.1
 
 Slovenský plánovač jedál, nákupov a denník pre Home Assistant. Mobilná PWA a samostatná karta pre kuchyňu. Jeden spoločný profil pre správcov. Aplikácia neurčuje diagnózu ani liečbu. Cieľ a trvanie eliminačnej fázy si dohodni s odborníkom.
 
@@ -35,7 +35,7 @@ V Denníku otvor Tolerancia potravín. Pozorovania sa ukladajú samostatne. Tla�
 ## Kuchynský dashboard
 
 1. V osobnom pláne zapni zdieľanie, ulož nastavenia a odošli do HA. Jedlá s postupom sú potom dostupné všetkým prihláseným účtom HA. Do názvov a receptov neuvádzaj súkromné údaje.
-2. Na tablete používaj samostatný nesprávcovský účet. V HA pridaj zdroj dashboardu ako JavaScript modul s URL /fodmap_planner/kitchen.js?v=1.2.0 a obnov dashboard.
+2. Na tablete používaj samostatný nesprávcovský účet. V HA pridaj zdroj dashboardu ako JavaScript modul s URL /fodmap_planner/kitchen.js?v=1.2.1 a obnov dashboard.
 3. Pridaj manuálnu kartu, najlepšie v zobrazení Panel.
 
 ```yaml
@@ -46,6 +46,12 @@ Karta kontroluje plán každých 30 sekúnd. Prepočet 1–6 porcií upravuje le
 
 ## GitHub a HACS
 
-Navrhnutý repozitár je marekbgtr/ha-jem-pokojne. Pri inom názve uprav documentation, issue_tracker a codeowners v manifest.json. Rozbaľ archív do koreňa čistého repozitára vrátane .github a .gitignore. Nenahrávaj zálohy, .storage ani prístupové údaje. Po push na main skontroluj Actions → Tests. Potom vytvor Release s tagom v1.2.0. V HACS pridaj URL repozitára medzi vlastné repozitáre typu Integrácia. Nepotrebuješ GitHub Pages. Balík nebol overený v HACS ani na fyzickom tablete.
+Navrhnutý repozitár je marekbgtr/ha-jem-pokojne. Pri inom názve uprav documentation, issue_tracker a codeowners v manifest.json. Rozbaľ archív do koreňa čistého repozitára vrátane .github a .gitignore. Nenahrávaj zálohy, .storage ani prístupové údaje. Po push na main skontroluj Actions → Tests. Potom vytvor Release s tagom v1.2.1. V HACS pridaj URL repozitára medzi vlastné repozitáre typu Integrácia. Nepotrebuješ GitHub Pages. Balík nebol overený v HACS ani na fyzickom tablete.
 
 Lokálne testy vyžadujú Node 22 a Python 3.13 alebo kompatibilné verzie. Príkazy sú v .github/workflows/tests.yml. Test šablón simuluje prostredie stránky a prenos. Po nasadení over zmenu revízie, odpojenie, prístup nesprávcu len k zdieľaným jedlám, zmenu dňa a obnovu PWA.
+
+## 1.2.1 · Časová os
+
+V pôvodnom denníku na GitHub Pages použi Exportovať dáta (šípka nadol). Na tom istom telefóne a v rovnakom prehliadači ako obvykle over, že v denníku vidíš svoju históriu. V Jem pokojne otvor Nastavenia → Stravovací denník z GitHub Pages a vyber denik-export-…json. Funkcia Obnoviť JSON je iba pre zálohy Jem pokojne. Pred potvrdením skontroluj počty. Import sa pokúsi stiahnuť zálohu pôvodného stavu. Zálohy sú súkromné, nedávaj ich do repozitára.
+
+Existujúce ID, váženia a kalórie majú prednosť. Import pridáva nové udalosti a chýbajúce váženia, nespája neskoršie úpravy ani vymazania. Na karte Dnes vyber Dni so záznamami. Textové záznamy sa nezapočítajú do kcal. Denné príznaky a udalosti sú samostatné. Zmazanie denného súhrnu nevymaže udalosti. Úplná záloha vrátane časovej osi je v JSON. Pri prenose do HA vidia údaje správcovia. Ak sa blíži limit 2 MB, import sa zastaví. Pôvodný denník aj jeho lokálne úložisko ostávajú nezmenené.
