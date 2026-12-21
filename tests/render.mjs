@@ -12,6 +12,18 @@ globalThis.node=node;
 globalThis.assert=assert;
 await import('data:text/javascript;base64,'+Buffer.from(app+`
 state.plans=generateWeek(state,monday());
+const original={name:'Nápoj',unit:'ml',v:[80,0,null,2,1]};
+state.myFoods=[original];
+const history={food:original,qty:100};
+const form=log.custom(state,esc,6,0);
+assert(form.includes('value="ml" selected')&&form.includes('value="80"')&&form.includes('value=""'));
+const NativeFormData=globalThis.FormData;
+globalThis.FormData=class {get(k){return k==='unit'?'ml':'Nový nápoj'}getAll(){return ['95','0','3','','1']}};
+await document.submit({preventDefault(){},target:{id:'log-new',dataset:{index:'0',slot:'6'}}});
+globalThis.FormData=NativeFormData;
+assert.deepEqual(state.myFoods,[{name:'Nový nápoj',unit:'ml',v:[95,0,3,null,1]}]);
+assert.equal(history.food.v[0],80);
+delete state.myFoods;
 for (const phase of Object.keys(phases)){
  state.profile.phase=phase;
  for(tab of Object.keys(labels)){render();assert(node.innerHTML.length>500)}

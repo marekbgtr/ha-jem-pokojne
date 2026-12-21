@@ -1,6 +1,6 @@
 import {check as checkTimeline} from './timeline.js';
 import {checkLog} from './foodlog.js';
-export const VERSION='1.2.1';
+export const VERSION='1.2.2';
 export const FOODS={
  potato:{name:'Zemiaky',unit:'g',kcal:.77,protein:.02,category:'Zelenina',note:'Hmotnosť pred varením; bežná porcia.'},
  rice:{name:'Ryža basmati, varená',unit:'šálka',kcal:205,protein:4.3,limit:1,category:'Prílohy',buy:'Ryža basmati, suchá',buyUnit:'g',buyFactor:65},

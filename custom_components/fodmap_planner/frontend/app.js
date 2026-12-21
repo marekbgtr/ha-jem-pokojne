@@ -82,6 +82,10 @@ if(action.startsWith('log-')){
  if(action==='log-remove'){if(confirm('Odstrániť položku?'))storeRows(d.rows.filter((_,i)=>i!==index),d.extra);return}
  if(action==='log-drop'){if(confirm('Odstrániť z katalógu? Staré záznamy zostanú.'))storeLog({myFoods:state.myFoods.filter((_,i)=>i!==index)});return}
  foodDay=day;
+ if(action==='log-revise'){
+  showModal(log.custom(state,esc,slot,index));
+  $('#modal').scrollTop=0;return
+ }
  if(action==='log-custom')return showModal(log.custom(state,esc,slot));
  chosen=action==='log-pick'?[...(state.myFoods||[]),...log.foods][index]:action==='log-edit'?d.rows[index].food:null;
  showModal(log.editor(state,d,esc,slot,action==='log-edit'?index:-1,chosen));
@@ -126,6 +130,11 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
 }
 if(f.id==='log-new'){
  const food={name:fd.get('name').trim(),unit:fd.get('unit'),v:fd.getAll('v').map(x=>x===''?null:Number(x))};
+ const index=Number(f.dataset.index);
+ if(index>=0){
+  storeLog({myFoods:state.myFoods.map((item,i)=>i===index?food:item)});
+  showModal(log.custom(state,esc,+f.dataset.slot));return
+ }
  storeLog({myFoods:[food,...(state.myFoods||[])]});chosen=food;
  showModal(log.editor(state,state.diary[foodDay]||{},esc,+f.dataset.slot,-1,chosen));return
 }
