@@ -93,7 +93,13 @@ async def ws_kitchen(hass, connection, msg):
     """Only share explicitly enabled meal data with authenticated HA users."""
     runtime = hass.data.get(DOMAIN)
     data = runtime and runtime["snapshot"]["data"]
-    if not data or data["profile"].get("kitchen") is not True:
+    if not runtime:
+        connection.send_error(msg["id"], "not_loaded", "Integrácia nie je načítaná.")
+        return
+    if not data:
+        connection.send_error(msg["id"], "no_data", "HA zatiaľ nemá údaje.")
+        return
+    if data["profile"].get("kitchen") is not True:
         connection.send_error(msg["id"], "disabled", "Zdieľanie je vypnuté.")
         return
     meals = data["plans"].get(msg["day"], {}).get("meals", [])

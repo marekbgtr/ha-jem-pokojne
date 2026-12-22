@@ -19,3 +19,21 @@ jobs:
           for file in custom_components/*/frontend/*.js; do node --check "$file"; done
           node tests/check.mjs
           node tests/render.mjs
+  release:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish stable version if new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version custom_components/fodmap_planner/manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 0
+          if gh release view "$version" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$version" --target "$GITHUB_SHA" --title "Jem pokojne $version" --generate-notes

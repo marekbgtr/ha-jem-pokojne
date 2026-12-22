@@ -44,3 +44,14 @@ ha.call=async()=>({revision:1});await pushData();assert(!syncMeta.dirty);
 save();ha.call=async()=>{throw Error('conflict')};await assert.rejects(pushData());assert(syncMeta.dirty);assert.equal(syncMeta.revision,1);
 console.log('Views and push OK')
 `).toString('base64')).catch(e=>{console.error(e.message,e.stack.split('\n')[1].slice(-30));process.exitCode=1});
+globalThis.HTMLElement=class {attachShadow(){this.shadowRoot={}}};
+globalThis.customElements={get(){},define(k,c){globalThis.Card=c}};
+await import('../custom_components/fodmap_planner/frontend/kitchen.js');
+const card=new Card();
+card.draw=()=>{};
+for(const [code,expected] of [['disabled','Zdieľanie'],['no_data','údaje'],['not_loaded','integrácia'],['offline','offline']]){
+ card.ha={callWS:async()=>{throw {code}}};
+ await card.load();assert(card.error.includes(expected));
+}
+card.ha={callWS:async()=>[{name:'Obed'}]};
+await card.load();assert.equal(card.error,'');assert.equal(card.list.length,1);

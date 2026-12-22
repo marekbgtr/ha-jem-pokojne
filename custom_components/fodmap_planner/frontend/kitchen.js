@@ -34,7 +34,16 @@ class JemKitchen extends HTMLElement {
     const day=this.day,req=this.req={};
     let list,error='';
     try{list=await this.ha.callWS({type:'fodmap_planner/kitchen',day})}
-    catch(e){list=[];error='Skontroluj spojenie a zdieľanie jedálneho lístka v telefóne.'}
+    catch(e){
+      list=[];
+      switch(e?.code){
+        case 'disabled': error='Zdieľanie je vypnuté. V telefóne otvor Jem pokojne → Nastavenia, zapni zdieľanie jedálneho lístka so všetkými prihlásenými používateľmi, ulož nastavenia a odošli údaje do HA.';break;
+        case 'no_data': error='HA ešte nemá údaje. V telefóne otvor Jem pokojne → Nastavenia, pripoj sa a vyber Odoslať do HA.';break;
+        case 'unknown_command':
+        case 'not_loaded': error='Skontroluj, či je integrácia Jem pokojne načítaná. Po aktualizácii reštartuj HA.';break;
+        default: error='Načítanie z HA zlyhalo ('+String(e?.code??'spojenie')+'). Skúsim znova o 30 sekúnd.';
+      }
+    }
     if(this.req!==req)return;
     const hash=JSON.stringify([day,list,error]);
     if(this.hash!==hash||!this.list.length){this.hash=hash;this.list=list;this.error=error;this.draw()}
